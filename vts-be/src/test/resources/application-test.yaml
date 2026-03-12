@@ -1,0 +1,69 @@
+# Test configuration for H2 in-memory database
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+        format_sql: true
+  mail:
+    host: localhost
+    port: 25
+    username: test
+    password: test
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+# JWT configuration (required by JwtUtil)
+jwt:
+  secret: testSecretKeyForJwtTokenGenerationInTestEnvironmentMustBeLongEnough
+  expiration: 3600000
+
+# App configuration
+app:
+  email:
+    from: test@example.com
+    sender-name: Test Sender
+
+# AWS S3 configuration for tests
+aws:
+  s3:
+    enabled: false
+    bucket-name: test-bucket
+    region: us-east-1
+    access-key: test
+    secret-key: test
+
+# Sepay configuration for tests
+sepay:
+  api-key: test-api-key
+  account-number: 0000000000
+  account-name: TEST ACCOUNT
+  bank-name: TestBank
+
+# Premium Settings for tests
+premium:
+  payment-code-prefix: VTS
+  price: 45000
+  duration-days: 30
+
+# CORS Configuration for tests
+cors:
+  allowed-origins: http://localhost:3000
+
+# Logging configuration
+logging:
+  level:
+    root: WARN
+    vn.dktn.vts: DEBUG

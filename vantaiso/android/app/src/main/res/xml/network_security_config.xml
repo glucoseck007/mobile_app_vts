@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Base config for all connections -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+    
+    <!-- Development servers with cleartext (HTTP) allowed -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">160.250.247.3</domain>
+    </domain-config>
+    
+    <!-- Production domain with HTTPS -->
+    <domain-config>
+        <domain includeSubdomains="true">vantaiso247.com</domain>
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </domain-config>
+    
+    <!-- AWS S3 domains for image access -->
+    <domain-config>
+        <domain includeSubdomains="true">amazonaws.com</domain>
+        <domain includeSubdomains="true">s3.amazonaws.com</domain>
+        <domain includeSubdomains="true">s3.ap-southeast-1.amazonaws.com</domain>
+        <domain includeSubdomains="true">vantaiso.s3.ap-southeast-1.amazonaws.com</domain>
+    </domain-config>
+    
+    <!-- Trust user added CAs for development -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system"/>
+            <certificates src="user"/>
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

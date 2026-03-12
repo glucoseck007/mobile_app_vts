@@ -1,0 +1,74 @@
+spring:
+  # Cấu hình kết nối MySQL cho Development
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:vts_db}?useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # Cấu hình connection pool
+    hikari:
+      connection-timeout: ${DB_HIKARI_CONNECTION_TIMEOUT:20000}
+      maximum-pool-size: ${DB_HIKARI_MAX_POOL_SIZE:10}
+
+  # Cấu hình JPA/Hibernate cho Development
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  # Cấu hình Jackson timezone cho scheduled jobs
+  jackson:
+    time-zone: Asia/Ho_Chi_Minh
+    date-format: yyyy-MM-dd HH:mm:ss
+
+  # Cấu hình Email cho Development
+  mail:
+    host: ${MAIL_HOST:smtp.example.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:user@example.com}
+    password: ${MAIL_PASSWORD}
+    protocol: ${MAIL_PROTOCOL:smtp}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          ssl:
+            enable: ${MAIL_SMTP_SSL_ENABLE:true}
+
+# Cấu hình ứng dụng cho Development
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET}
+  email:
+    from: ${APP_EMAIL_FROM}
+    sender-name: ${APP_EMAIL_SENDER_NAME}
+
+# Cấu hình AWS S3 cho Development
+aws:
+  s3:
+    access-key: ${AWS_S3_ACCESS_KEY}
+    secret-key: ${AWS_S3_SECRET_KEY}
+    bucket-name: ${AWS_S3_BUCKET_NAME:vantaiso}
+    region: ${AWS_S3_REGION:ap-southeast-1}
+
+# Development specific settings
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /dangkiem
+
+logging:
+  level:
+    com.vts.bff: ${LOG_LEVEL_APP:DEBUG}
+    org.springframework.security: ${LOG_LEVEL_SECURITY:DEBUG}
+    org.springframework.web: ${LOG_LEVEL_WEB:DEBUG}
+    org.hibernate.SQL: ${LOG_LEVEL_SQL:DEBUG}
+    org.hibernate.type.descriptor.sql.BasicBinder: ${LOG_LEVEL_SQL_BINDER:TRACE}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION:86400000}

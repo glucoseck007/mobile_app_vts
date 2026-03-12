@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mã OTP xác minh tài khoản - VTS</title>
+</head>
+<body style="font-family: Arial, sans-serif; background-color: #f2f3f3; margin: 0; padding: 0;">
+<table align="center" cellpadding="0" cellspacing="0" width="600" style="background-color: #ffffff; margin-top: 40px; border-collapse: collapse;">
+    <tr>
+        <td align="center" style="padding: 30px 0; background-color: #2c3e50;">
+            <h1 style="color: #ffffff; margin: 0; font-size: 24px;">Hệ thống đăng kiểm VTS</h1>
+        </td>
+    </tr>
+    <tr>
+        <td align="center" style="padding: 40px 30px 20px;">
+            <h2 style="margin: 0; color: #2c3e50;">Mã OTP xác minh tài khoản</h2>
+            <p style="color: #555; margin: 20px 0;">Xin chào <strong th:text="${username}">User</strong>,</p>
+            <p style="color: #555; margin: 10px 0;">Vui lòng sử dụng mã OTP dưới đây để xác minh tài khoản:</p>
+            <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; border: 2px dashed #27ae60; margin: 20px 0;">
+                <p style="font-size: 36px; font-weight: bold; margin: 0; color: #27ae60; letter-spacing: 5px;" th:text="${otpCode}">123456</p>
+            </div>
+            <p style="color: #e74c3c; font-size: 14px; font-weight: bold;">(Mã OTP này sẽ hết hạn sau 10 phút kể từ khi được gửi)</p>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 20px 30px; font-size: 14px; color: #333; background-color: #f8f9fa;">
+            <h3 style="color: #2c3e50; margin: 0 0 10px 0;">Lưu ý quan trọng:</h3>
+            <ul style="margin: 0; padding-left: 20px;">
+                <li>Không chia sẻ mã OTP này với bất kỳ ai</li>
+                <li>Mã OTP chỉ có hiệu lực trong 10 phút</li>
+                <li>Nếu bạn không yêu cầu xác minh này, vui lòng bỏ qua email</li>
+            </ul>
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 20px 30px; font-size: 14px; color: #333;">
+            Hệ thống đăng kiểm VTS sẽ không bao giờ gửi email yêu cầu bạn cung cấp mật khẩu, thẻ tín dụng hoặc thông tin tài khoản ngân hàng.
+            Nếu bạn nhận được email đáng ngờ, vui lòng báo cáo cho chúng tôi để điều tra.
+        </td>
+    </tr>
+    <tr>
+        <td style="padding: 20px 30px; font-size: 12px; color: #999; text-align: center; border-top: 1px solid #eee;">
+            <p style="margin: 0;">© 2025 Hệ thống đăng kiểm VTS. Email này được tạo tự động.</p>
+            <p style="margin: 5px 0 0 0;">Vui lòng không phản hồi email này.</p>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

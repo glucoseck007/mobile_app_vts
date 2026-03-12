@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "production",
+  "API_BASE_URL": "https://your-production-api.com/api",
+  "ENABLE_HTTP_LOGGING": "false",
+  "ALLOW_BAD_CERTIFICATES": "false"
+}

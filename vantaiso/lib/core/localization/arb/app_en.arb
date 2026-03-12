@@ -1,0 +1,321 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Vehicle Registration",
+  "@appTitle": {
+    "description": "The title of the application"
+  },
+
+  "login_title": "Login",
+  "@login_title": {
+    "description": "Title of the login page"
+  },
+
+  "login_input_email": "Email",
+  "@login_input_email": {
+    "description": "Label for the email input field on login page"
+  },
+
+  "login_input_password": "Password",
+  "@login_input_password": {
+    "description": "Label for the password input field on login page"
+  },
+
+  "login_hint_email": "Enter your email",
+  "@login_hint_email": {
+    "description": "Hint text for the email input field on login page"
+  },
+
+  "login_hint_password": "Enter your password",
+  "@login_hint_password": {
+    "description": "Hint text for the password input field on login page"
+  },
+
+  "login_button_login": "Login",
+  "@login_button_login": {
+    "description": "Button text for login action"
+  },
+
+  "login_button_register": "Sign up",
+  "@login_button_register": {
+    "description": "Button text for navigating to registration"
+  },
+
+  "register_title": "Register",
+  "@register_title": {
+    "description": "Title of the registration page"
+  },
+
+  "register_input_email": "Email",
+  "@register_input_email": {
+    "description": "Label for email input field"
+  },
+
+  "register_input_phone": "Phone Number",
+  "@register_input_phone": {
+    "description": "Label for phone number input field"
+  },
+
+  "register_input_username": "Username",
+  "@register_input_username": {
+    "description": "Label for username input field on registration page"
+  },
+
+  "register_input_password": "Password",
+  "@register_input_password": {
+    "description": "Label for password input field on registration page"
+  },
+
+  "register_input_confirmPassword": "Confirm Password",
+  "@register_input_confirmPassword": {
+    "description": "Label for confirm password input field"
+  },
+
+  "register_hint_email": "Enter your email address",
+  "@register_hint_email": {
+    "description": "Hint text for email input"
+  },
+
+  "register_hint_phone": "Enter your phone number",
+  "@register_hint_phone": {
+    "description": "Hint text for phone input"
+  },
+
+  "register_hint_username": "Choose a username",
+  "@register_hint_username": {
+    "description": "Hint text for username input on registration page"
+  },
+
+  "register_hint_password": "Create a password",
+  "@register_hint_password": {
+    "description": "Hint text for password input"
+  },
+
+  "register_hint_confirmPassword": "Confirm your password",
+  "@register_hint_confirmPassword": {
+    "description": "Hint text for confirm password input"
+  },
+
+  "register_button_register": "Register",
+  "@register_button_register": {
+    "description": "Button text for registration action"
+  },
+
+  "register_button_backToLogin": "Back to Login",
+  "@register_button_backToLogin": {
+    "description": "Button text for navigating back to login"
+  },
+
+  "validation_required": "This field is required",
+  "@validation_required": {
+    "description": "Validation message when a required field is empty"
+  },
+
+  "validation_email_invalid": "Invalid email format",
+  "@validation_email_invalid": {
+    "description": "Validation message when email format is invalid"
+  },
+
+  "validation_password_mismatch": "Passwords do not match",
+  "@validation_password_mismatch": {
+    "description": "Validation message when passwords are not the same"
+  },
+
+  "validation_password_min_length": "Password must be at least 8 characters",
+  "@validation_password_min_length": {
+    "description": "Validation message when password is too short"
+  },
+
+  "validation_phone_invalid": "Invalid phone number format",
+  "@validation_phone_invalid": {
+    "description": "Validation message when phone number format is invalid"
+  },
+
+  "validation_username_min_length": "Username must be at least 3 characters",
+  "@validation_username_min_length": {
+    "description": "Validation message when username is too short"
+  },
+
+  "validation_username_invalid_chars": "Username can only contain letters, numbers, dots and underscores",
+  "@validation_username_invalid_chars": {
+    "description": "Validation message when username contains invalid characters"
+  },
+
+  "validation_full_name_min_length": "Full name must be at least 2 characters",
+  "@validation_full_name_min_length": {
+    "description": "Validation message when full name is too short"
+  },
+
+  "validation_full_name_invalid_chars": "Full name can only contain letters, spaces and common name characters",
+  "@validation_full_name_invalid_chars": {
+    "description": "Validation message when full name contains invalid characters"
+  },
+
+  "app_name": "Digital Transport",
+  "@app_name": {
+    "description": "Short application name"
+  },
+
+  "app_description": "Digital Traffic - Digital Connection",
+  "@app_description": {
+    "description": "Application slogan"
+  },
+
+  "login_subtitle": "Sign in to your account",
+  "@login_subtitle": {
+    "description": "Subtitle text on login page"
+  },
+
+  "login_forgot_password": "Forgot Password?",
+  "@login_forgot_password": {
+    "description": "Forgot password link text on login page"
+  },
+
+  "login_no_account": "Don't have an account?",
+  "@login_no_account": {
+    "description": "Text asking if user has no account"
+  },
+
+  "register_subtitle": "Please fill in your information",
+  "@register_subtitle": {
+    "description": "Subtitle text on register page"
+  },
+
+  "register_button_create": "Create Account",
+  "@register_button_create": {
+    "description": "Button text for creating account"
+  },
+
+  "register_already_have_account": "Already have an account?",
+  "@register_already_have_account": {
+    "description": "Text asking if user already has account"
+  },
+
+  "register_sign_in_link": "Sign In",
+  "@register_sign_in_link": {
+    "description": "Link text to go back to sign in"
+  },
+
+  "forgot_password_title": "Reset Password",
+  "@forgot_password_title": {
+    "description": "Title for forgot password page"
+  },
+
+  "forgot_password_subtitle": "Forgot your password?",
+  "@forgot_password_subtitle": {
+    "description": "Subtitle for forgot password page"
+  },
+
+  "forgot_password_description": "Enter your email address and we'll send you a reset link",
+  "@forgot_password_description": {
+    "description": "Description text for forgot password process"
+  },
+
+  "forgot_password_email_label": "Email Address",
+  "@forgot_password_email_label": {
+    "description": "Label for email input on forgot password page"
+  },
+
+  "forgot_password_email_hint": "Enter your email address",
+  "@forgot_password_email_hint": {
+    "description": "Hint text for email input on forgot password page"
+  },
+
+  "forgot_password_send_button": "Send Reset Email",
+  "@forgot_password_send_button": {
+    "description": "Button text to send password reset email"
+  },
+
+  "forgot_password_success_title": "Check Your Email",
+  "@forgot_password_success_title": {
+    "description": "Success title after sending reset email"
+  },
+
+  "forgot_password_success_message": "We've sent a password reset link to",
+  "forgot_password_check_email_message": "Please check your email and click on the link to reset your password.",
+  "@forgot_password_check_email_message": {},
+  "forgot_password_no_email": "Didn't receive it? ",
+  "@forgot_password_no_email": {},
+  "forgot_password_resend": "Resend",
+  "@forgot_password_resend": {},
+  "forgot_password_back_to_login": "Back to Login",
+  "@forgot_password_back_to_login": {},
+  "@forgot_password_success_message": {
+    "description": "Success message after sending reset email"
+  },
+
+  "forgot_password_success_instruction": "Please check your email and click on the link to reset your password.",
+  "@forgot_password_success_instruction": {
+    "description": "Instruction text after sending reset email"
+  },
+
+  "forgot_password_resend_question": "Didn't receive it?",
+  "@forgot_password_resend_question": {
+    "description": "Question text for resending email"
+  },
+
+  "forgot_password_resend_button": "Resend",
+  "@forgot_password_resend_button": {
+    "description": "Button text to resend reset email"
+  },
+
+  "forgot_password_remember_password": "Remember your password?",
+  "@forgot_password_remember_password": {
+    "description": "Text asking if user remembers password"
+  },
+
+  "common_back_to_login": "Back to Login",
+  "@common_back_to_login": {
+    "description": "Common text to go back to login page"
+  },
+
+  "error_invalid_password": "Invalid password",
+  "@error_invalid_password": {
+    "description": "Error message for invalid password"
+  },
+
+  "error_invalid_email": "Email does not exist",
+  "@error_invalid_email": {
+    "description": "Error message for invalid email"
+  },
+
+  "error_account_locked": "Account has been locked",
+  "@error_account_locked": {
+    "description": "Error message for locked account"
+  },
+
+  "error_account_not_activated": "Account has not been activated",
+  "@error_account_not_activated": {
+    "description": "Error message for unactivated account"
+  },
+
+  "error_invalid_credentials": "Invalid login credentials",
+  "@error_invalid_credentials": {
+    "description": "Error message for invalid credentials"
+  },
+
+  "error_user_not_found": "User not found",
+  "@error_user_not_found": {
+    "description": "Error message when user does not exist in the system"
+  },
+
+  "error_network": "Network connection error",
+  "@error_network": {
+    "description": "General network error from the system"
+  },
+
+  "error_server": "Server error",
+  "@error_server": {
+    "description": "General server error"
+  },
+
+  "error_unknown": "An error occurred",
+  "@error_unknown": {
+    "description": "General error when the cause cannot be identified"
+  },
+
+  "error": "Error",
+  "@error": {
+    "description": "General title for error dialogs"
+  }
+}

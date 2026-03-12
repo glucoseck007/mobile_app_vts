@@ -1,0 +1,100 @@
+# =============================================================================
+# VTS Backend - Development Docker Compose
+# =============================================================================
+# For local development with Docker
+# Usage: docker-compose -f docker-compose.dev.yml up
+# =============================================================================
+
+version: '3.8'
+
+services:
+  # =============================================================================
+  # MySQL Database Service (Development)
+  # =============================================================================
+  mysql:
+    image: mysql:8.0
+    container_name: vts-mysql-dev
+    restart: unless-stopped
+    
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: vts_db
+      TZ: Asia/Ho_Chi_Minh
+    
+    ports:
+      - "3306:3306"
+    
+    volumes:
+      # Persist MySQL data (dev)
+      - vts-mysql-data-dev:/var/lib/mysql
+    
+    networks:
+      - vts-network-dev
+    
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+
+  # =============================================================================
+  # Backend Application Service (Development)
+  # =============================================================================
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    
+    container_name: vts-backend-dev
+    restart: unless-stopped
+    
+    # Load environment variables from .env.dev (or use defaults)
+    env_file:
+      - .env.dev
+    
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      DB_HOST: mysql
+      DB_USERNAME: root
+      DB_PASSWORD: 123456
+    
+    ports:
+      - "8080:8080"
+    
+    depends_on:
+      mysql:
+        condition: service_healthy
+    
+    networks:
+      - vts-network-dev
+    
+    # Mount source code for hot reload (optional, requires spring-boot-devtools)
+    volumes:
+      - ./target:/app/target
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/actuator/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+# =============================================================================
+# Networks
+# =============================================================================
+networks:
+  vts-network-dev:
+    driver: bridge
+    name: vts-network-dev
+
+# =============================================================================
+# Volumes
+# =============================================================================
+volumes:
+  vts-mysql-data-dev:
+    name: vts-mysql-data-dev
+    driver: local

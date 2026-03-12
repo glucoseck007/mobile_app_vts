@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "development",
+  "API_BASE_URL": "https://vantaiso247.com/dangkiem/api",
+  "ENABLE_HTTP_LOGGING": "true",
+  "ALLOW_BAD_CERTIFICATES": "false"
+}

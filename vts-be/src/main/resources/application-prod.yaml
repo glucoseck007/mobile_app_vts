@@ -1,0 +1,101 @@
+spring:
+  # Cấu hình kết nối MySQL cho Production
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT}/${DB_NAME}?useSSL=false&serverTimezone=Asia/Ho_Chi_Minh&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # Cấu hình connection pool
+    hikari:
+      connection-timeout: ${DB_HIKARI_CONNECTION_TIMEOUT:20000}
+      maximum-pool-size: ${DB_HIKARI_MAX_POOL_SIZE:20}
+      minimum-idle: ${DB_HIKARI_MIN_IDLE:5}
+
+  # Cấu hình JPA/Hibernate cho Production
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: false
+
+  # Cấu hình Jackson timezone cho scheduled jobs
+  jackson:
+    time-zone: Asia/Ho_Chi_Minh
+    date-format: yyyy-MM-dd HH:mm:ss
+
+  # Cấu hình Email cho Production
+  mail:
+    host: ${MAIL_HOST}
+    port: ${MAIL_PORT}
+    username: ${MAIL_USERNAME}
+    password: ${MAIL_PASSWORD}
+    protocol: ${MAIL_PROTOCOL:smtp}
+    properties:
+      mail:
+        smtp:
+          auth: ${MAIL_SMTP_AUTH:true}
+          ssl:
+            enable: ${MAIL_SMTP_SSL_ENABLE:true}
+
+# Cấu hình ứng dụng cho Production
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET}
+  email:
+    from: ${APP_EMAIL_FROM}
+    sender-name: ${APP_EMAIL_SENDER_NAME}
+
+# Cấu hình AWS S3 cho Production
+aws:
+  s3:
+    access-key: ${AWS_S3_ACCESS_KEY}
+    secret-key: ${AWS_S3_SECRET_KEY}
+    bucket-name: ${AWS_S3_BUCKET_NAME}
+    region: ${AWS_S3_REGION}
+
+# Production specific settings
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /dangkiem
+
+logging:
+  level:
+    com.vts.bff: ${LOG_LEVEL_APP:INFO}
+    org.springframework.security: ${LOG_LEVEL_SECURITY:WARN}
+    org.springframework.web: ${LOG_LEVEL_WEB:WARN}
+    org.hibernate.SQL: ${LOG_LEVEL_SQL:WARN}
+
+jwt:
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION}
+
+# Sepay Configuration
+sepay:
+  api-key: ${SEPAY_API_KEY}
+  account-number: ${SEPAY_ACCOUNT_NUMBER}
+  account-name: ${SEPAY_ACCOUNT_NAME}
+  bank-name: ${SEPAY_BANK_NAME}
+
+# Premium Settings
+premium:
+  payment-code-prefix: ${PREMIUM_PAYMENT_CODE_PREFIX:VTS}
+  price: ${PREMIUM_PRICE:49000}
+  duration-days: ${PREMIUM_DURATION_DAYS:30}
+
+# CORS Configuration - Important: Must include all domains that will access the API
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:https://vantaiso247.com,http://vantaiso247.com,https://www.vantaiso247.com,http://www.vantaiso247.com,https://dangkiemthainguyen.vn,http://dangkiemthainguyen.vn,https://www.dangkiemthainguyen.vn,http://www.dangkiemthainguyen.vn,http://localhost:4173,http://localhost:3000,https://localhost:3000}
+
+# Springdoc OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    tryItOutEnabled: true

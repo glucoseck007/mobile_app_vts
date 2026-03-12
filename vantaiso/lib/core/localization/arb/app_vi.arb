@@ -1,0 +1,317 @@
+{
+  "@@locale": "vi",
+
+  "appTitle": "Đăng kiểm phương tiện",
+  "@appTitle": {
+    "description": "Tiêu đề của ứng dụng"
+  },
+
+  "login_title": "Đăng nhập",
+  "@login_title": {
+    "description": "Tiêu đề của trang đăng nhập"
+  },
+
+  "login_input_email": "Email",
+  "@login_input_email": {
+    "description": "Nhãn cho ô nhập email trên trang đăng nhập"
+  },
+
+  "login_input_password": "Mật khẩu",
+  "@login_input_password": {
+    "description": "Nhãn cho ô nhập mật khẩu trên trang đăng nhập"
+  },
+
+  "login_hint_email": "Nhập email",
+  "@login_hint_email": {
+    "description": "Gợi ý nhập cho ô email trên trang đăng nhập"
+  },
+
+  "login_hint_password": "Nhập mật khẩu",
+  "@login_hint_password": {
+    "description": "Gợi ý nhập cho ô mật khẩu trên trang đăng nhập"
+  },
+
+  "login_button_login": "Đăng nhập",
+  "@login_button_login": {
+    "description": "Nút đăng nhập"
+  },
+
+  "login_button_register": "Đăng ký",
+  "@login_button_register": {
+    "description": "Nút chuyển sang đăng ký"
+  },
+
+  "register_title": "Đăng ký",
+  "@register_title": {
+    "description": "Tiêu đề của trang đăng ký"
+  },
+
+  "register_input_email": "Email",
+  "@register_input_email": {
+    "description": "Nhãn cho ô nhập email"
+  },
+
+  "register_input_phone": "Số điện thoại",
+  "@register_input_phone": {
+    "description": "Nhãn cho ô nhập số điện thoại"
+  },
+
+  "register_input_username": "Tên đăng nhập",
+  "@register_input_username": {
+    "description": "Nhãn cho ô nhập tên đăng nhập ở trang đăng ký"
+  },
+
+  "register_input_password": "Mật khẩu",
+  "@register_input_password": {
+    "description": "Nhãn cho ô nhập mật khẩu ở trang đăng ký"
+  },
+
+  "register_input_confirmPassword": "Xác nhận mật khẩu",
+  "@register_input_confirmPassword": {
+    "description": "Nhãn cho ô nhập xác nhận mật khẩu"
+  },
+
+  "register_hint_email": "Nhập địa chỉ email",
+  "@register_hint_email": {
+    "description": "Gợi ý nhập cho ô email"
+  },
+
+  "register_hint_phone": "Nhập số điện thoại",
+  "@register_hint_phone": {
+    "description": "Gợi ý nhập cho ô số điện thoại"
+  },
+
+  "register_hint_username": "Chọn tên đăng nhập",
+  "@register_hint_username": {
+    "description": "Gợi ý nhập cho ô tên đăng nhập ở trang đăng ký"
+  },
+
+  "register_hint_password": "Tạo mật khẩu",
+  "@register_hint_password": {
+    "description": "Gợi ý nhập cho ô mật khẩu"
+  },
+
+  "register_hint_confirmPassword": "Xác nhận mật khẩu",
+  "@register_hint_confirmPassword": {
+    "description": "Gợi ý nhập cho ô xác nhận mật khẩu"
+  },
+
+  "register_button_register": "Đăng ký",
+  "@register_button_register": {
+    "description": "Nút đăng ký"
+  },
+
+  "register_button_backToLogin": "Quay lại đăng nhập",
+  "@register_button_backToLogin": {
+    "description": "Nút quay lại trang đăng nhập"
+  },
+
+  "validation_required": "Trường này là bắt buộc",
+  "@validation_required": {
+    "description": "Thông báo khi trường bắt buộc bị bỏ trống"
+  },
+
+  "validation_email_invalid": "Định dạng email không hợp lệ",
+  "@validation_email_invalid": {
+    "description": "Thông báo khi email không đúng định dạng"
+  },
+
+  "validation_password_mismatch": "Mật khẩu không khớp",
+  "@validation_password_mismatch": {
+    "description": "Thông báo khi mật khẩu xác nhận không trùng khớp"
+  },
+
+  "validation_password_min_length": "Mật khẩu phải có ít nhất 6 ký tự",
+  "@validation_password_min_length": {
+    "description": "Thông báo khi mật khẩu quá ngắn"
+  },
+
+  "validation_phone_invalid": "Định dạng số điện thoại không hợp lệ",
+  "@validation_phone_invalid": {
+    "description": "Thông báo khi số điện thoại không đúng định dạng"
+  },
+
+  "validation_username_min_length": "Tên đăng nhập phải có ít nhất 3 ký tự",
+  "@validation_username_min_length": {
+    "description": "Thông báo khi tên đăng nhập quá ngắn"
+  },
+
+  "validation_username_invalid_chars": "Tên đăng nhập chỉ được chứa chữ cái, số, dấu chấm và gạch dưới",
+  "@validation_username_invalid_chars": {
+    "description": "Thông báo khi tên đăng nhập chứa ký tự không hợp lệ"
+  },
+
+  "validation_full_name_min_length": "Họ và tên phải có ít nhất 2 ký tự",
+  "@validation_full_name_min_length": {
+    "description": "Thông báo khi họ và tên quá ngắn"
+  },
+
+  "validation_full_name_invalid_chars": "Họ và tên chỉ được chứa chữ cái, khoảng trắng và các ký tự tên thường dùng",
+  "@validation_full_name_invalid_chars": {
+    "description": "Thông báo khi họ và tên chứa ký tự không hợp lệ"
+  },
+
+  "app_name": "Vận Tải Số",
+  "@app_name": {
+    "description": "Tên ứng dụng ngắn"
+  },
+
+  "app_description": "Giao thông số - Kết nối số",
+  "@app_description": {
+    "description": "Slogan ứng dụng"
+  },
+
+  "login_subtitle": "Đăng nhập vào tài khoản của bạn",
+  "@login_subtitle": {
+    "description": "Phụ đề trên trang đăng nhập"
+  },
+
+  "login_forgot_password": "Quên mật khẩu?",
+  "@login_forgot_password": {
+    "description": "Liên kết quên mật khẩu trên trang đăng nhập"
+  },
+
+  "login_no_account": "Chưa có tài khoản?",
+  "@login_no_account": {
+    "description": "Câu hỏi nếu người dùng chưa có tài khoản"
+  },
+
+  "register_subtitle": "Vui lòng điền thông tin của bạn",
+  "@register_subtitle": {
+    "description": "Phụ đề trên trang đăng ký"
+  },
+
+  "register_button_create": "Tạo tài khoản",
+  "@register_button_create": {
+    "description": "Nút tạo tài khoản"
+  },
+
+  "register_already_have_account": "Đã có tài khoản?",
+  "@register_already_have_account": {
+    "description": "Câu hỏi nếu người dùng đã có tài khoản"
+  },
+
+  "register_sign_in_link": "Đăng nhập",
+  "@register_sign_in_link": {
+    "description": "Liên kết quay lại đăng nhập"
+  },
+
+  "forgot_password_title": "Đặt lại mật khẩu",
+  "@forgot_password_title": {
+    "description": "Tiêu đề trang quên mật khẩu"
+  },
+
+  "forgot_password_subtitle": "Quên mật khẩu của bạn?",
+  "@forgot_password_subtitle": {
+    "description": "Phụ đề trang quên mật khẩu"
+  },
+
+  "forgot_password_description": "Nhập địa chỉ email và chúng tôi sẽ gửi cho bạn liên kết đặt lại",
+  "@forgot_password_description": {
+    "description": "Mô tả quy trình quên mật khẩu"
+  },
+
+  "forgot_password_email_label": "Địa chỉ Email",
+  "@forgot_password_email_label": {
+    "description": "Nhãn cho ô nhập email trên trang quên mật khẩu"
+  },
+
+  "forgot_password_email_hint": "Nhập địa chỉ email của bạn",
+  "@forgot_password_email_hint": {
+    "description": "Gợi ý cho ô nhập email trên trang quên mật khẩu"
+  },
+
+  "forgot_password_send_button": "Gửi email đặt lại",
+  "@forgot_password_send_button": {
+    "description": "Nút gửi email đặt lại mật khẩu"
+  },
+
+  "forgot_password_success_title": "Kiểm tra Email của bạn",
+  "@forgot_password_success_title": {
+    "description": "Tiêu đề thành công sau khi gửi email đặt lại"
+  },
+
+  "forgot_password_success_message": "Chúng tôi đã gửi liên kết đặt lại mật khẩu đến",
+  "forgot_password_check_email_message": "Vui lòng kiểm tra email và nhấp vào liên kết để đặt lại mật khẩu của bạn.",
+  "forgot_password_no_email": "Chưa nhận được email? ",
+  "forgot_password_resend": "Gửi lại",
+  "forgot_password_back_to_login": "Quay lại Đăng nhập",
+  "@forgot_password_success_message": {
+    "description": "Thông báo thành công sau khi gửi email đặt lại"
+  },
+
+  "forgot_password_success_instruction": "Vui lòng kiểm tra email và nhấp vào liên kết để đặt lại mật khẩu.",
+  "@forgot_password_success_instruction": {
+    "description": "Hướng dẫn sau khi gửi email đặt lại"
+  },
+
+  "forgot_password_resend_question": "Không nhận được?",
+  "@forgot_password_resend_question": {
+    "description": "Câu hỏi để gửi lại email"
+  },
+
+  "forgot_password_resend_button": "Gửi lại",
+  "@forgot_password_resend_button": {
+    "description": "Nút gửi lại email đặt lại"
+  },
+
+  "forgot_password_remember_password": "Nhớ lại mật khẩu?",
+  "@forgot_password_remember_password": {
+    "description": "Câu hỏi nếu người dùng nhớ lại mật khẩu"
+  },
+
+  "common_back_to_login": "Quay lại Đăng nhập",
+  "@common_back_to_login": {
+    "description": "Văn bản chung để quay lại trang đăng nhập"
+  },
+
+  "error_invalid_password": "Mật khẩu không đúng",
+  "@error_invalid_password": {
+    "description": "Lỗi khi mật khẩu không chính xác"
+  },
+
+  "error_invalid_email": "Email không tồn tại",
+  "@error_invalid_email": {
+    "description": "Lỗi khi email không tồn tại trong hệ thống"
+  },
+
+  "error_account_locked": "Tài khoản đã bị khóa",
+  "@error_account_locked": {
+    "description": "Lỗi khi tài khoản bị khóa"
+  },
+
+  "error_account_not_activated": "Tài khoản chưa được kích hoạt",
+  "@error_account_not_activated": {
+    "description": "Lỗi khi tài khoản chưa được kích hoạt"
+  },
+
+  "error_invalid_credentials": "Thông tin đăng nhập không chính xác",
+  "@error_invalid_credentials": {
+    "description": "Lỗi chung khi thông tin đăng nhập sai"
+  },
+
+  "error_user_not_found": "Người dùng không tồn tại",
+  "@error_user_not_found": {
+    "description": "Lỗi khi không tìm thấy người dùng trong hệ thống"
+  },
+
+  "error_network": "Lỗi kết nối mạng",
+  "@error_network": {
+    "description": "Lỗi khi có vấn đề với kết nối mạng"
+  },
+
+  "error_server": "Lỗi máy chủ",
+  "@error_server": {
+    "description": "Lỗi chung từ phía máy chủ"
+  },
+
+  "error_unknown": "Đã xảy ra lỗi",
+  "@error_unknown": {
+    "description": "Lỗi chung khi không xác định được nguyên nhân"
+  },
+
+  "error": "Lỗi",
+  "@error": {
+    "description": "Tiêu đề chung cho dialog lỗi"
+  }
+}

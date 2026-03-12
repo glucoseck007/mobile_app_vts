@@ -1,0 +1,463 @@
+import 'dart:convert';
+import 'package:dio/dio.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../../core/network/dio_client.dart';
+import '../../../../core/data/dtos/api_response_dto.dart';
+import '../dtos/vehicle_response_dto.dart';
+import '../dtos/vehicle_detail_response_dto.dart';
+import '../dtos/vehicle_registration_response_dto.dart';
+import '../dtos/vehicle_insurance_detail_response_dto.dart';
+import '../dtos/vehicle_maintenance_detail_dto.dart';
+
+class VehiclesApi {
+  final DioClient dioClient;
+
+  VehiclesApi(this.dioClient);
+
+  Future<List<VehicleResponseDto>> getVehicles() async {
+    final response = await dioClient.dio.get('/vehicles');
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<List<dynamic>>.fromJson(
+      response.data,
+      (json) => json as List<dynamic>,
+    );
+
+    // Extract the data and convert to list of VehicleResponseDto
+    final vehiclesData = apiResponse.data ?? [];
+    return vehiclesData
+        .map(
+          (vehicleJson) =>
+              VehicleResponseDto.fromJson(vehicleJson as Map<String, dynamic>),
+        )
+        .toList();
+  }
+
+  Future<VehicleDetailResponseDto> getVehicleDetail(int vehicleId) async {
+    final response = await dioClient.dio.get('/vehicles/$vehicleId');
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<Map<String, dynamic>>.fromJson(
+      response.data,
+      (json) => json as Map<String, dynamic>,
+    );
+
+    // Extract the data and convert to VehicleDetailResponseDto
+    return VehicleDetailResponseDto.fromJson(apiResponse.data ?? {});
+  }
+
+  Future<VehicleResponseDto> createVehicle(
+    Map<String, dynamic> vehicleData,
+  ) async {
+    final response = await dioClient.dio.post('/vehicles', data: vehicleData);
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<Map<String, dynamic>>.fromJson(
+      response.data,
+      (json) => json as Map<String, dynamic>,
+    );
+
+    // Extract the data and convert to VehicleResponseDto
+    return VehicleResponseDto.fromJson(apiResponse.data ?? {});
+  }
+
+  Future<VehicleDetailResponseDto> updateVehicleDetail(
+    int vehicleId,
+    Map<String, dynamic> detailData,
+  ) async {
+    final response = await dioClient.dio.put(
+      '/vehicles/$vehicleId/details',
+      data: detailData,
+    );
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<Map<String, dynamic>>.fromJson(
+      response.data,
+      (json) => json as Map<String, dynamic>,
+    );
+
+    // Extract the data and convert to VehicleDetailResponseDto
+    return VehicleDetailResponseDto.fromJson(apiResponse.data ?? {});
+  }
+
+  Future<String> uploadVehicleImage(
+    String filePath,
+    int vehicleId,
+    String imageType,
+  ) async {
+    final formData = FormData.fromMap({
+      'file': await MultipartFile.fromFile(filePath),
+      'vehicleId': vehicleId,
+      'imageType': imageType,
+    });
+
+    final response = await dioClient.postMultipart(
+      '/vehicles/upload-image',
+      formData,
+    );
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<Map<String, dynamic>>.fromJson(
+      response.data,
+      (json) => json as Map<String, dynamic>,
+    );
+
+    // Extract the image URL from the response
+    return apiResponse.data?['imageUrl'] ?? '';
+  }
+
+  Future<VehicleRegistrationResponseDto> updateVehicleRegistration(
+    int vehicleId,
+    int registrationId, {
+    required DateTime registrationDate,
+    required DateTime expiryDate,
+    required int centerId,
+    required int notifyDays,
+    String? certificateImageFrontPath,
+    String? certificateImageBackPath,
+  }) async {
+    final formData = FormData();
+
+    // Add individual form fields (not JSON)
+    formData.fields.add(
+      MapEntry('registrationDate', registrationDate.toIso8601String()),
+    );
+    formData.fields.add(MapEntry('expiryDate', expiryDate.toIso8601String()));
+    formData.fields.add(MapEntry('centerId', centerId.toString()));
+    formData.fields.add(MapEntry('notifyDays', notifyDays.toString()));
+
+    // Add certificate images if provided
+    if (certificateImageFrontPath != null) {
+      formData.files.add(
+        MapEntry(
+          'certificateImageFront',
+          await MultipartFile.fromFile(
+            certificateImageFrontPath,
+            filename: 'certificate_front.jpg',
+          ),
+        ),
+      );
+    }
+
+    if (certificateImageBackPath != null) {
+      formData.files.add(
+        MapEntry(
+          'certificateImageBack',
+          await MultipartFile.fromFile(
+            certificateImageBackPath,
+            filename: 'certificate_back.jpg',
+          ),
+        ),
+      );
+    }
+
+    final response = await dioClient.putMultipart(
+      '/vehicles/$vehicleId/registration/$registrationId',
+      formData,
+    );
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<Map<String, dynamic>>.fromJson(
+      response.data,
+      (json) => json as Map<String, dynamic>,
+    );
+
+    // Extract the data and convert to VehicleRegistrationResponseDto
+    return VehicleRegistrationResponseDto.fromJson(apiResponse.data ?? {});
+  }
+
+  Future<VehicleInsuranceDetailResponseDto> updateVehicleInsurance(
+    int vehicleId,
+    int insuranceId, {
+    required DateTime issueDate,
+    required DateTime expiryDate,
+    required int notifyDays,
+    required String insuranceImageFrontPath,
+    required String insuranceImageBackPath,
+  }) async {
+    final formData = FormData();
+
+    // Add individual form fields (not JSON)
+    formData.fields.add(MapEntry('issueDate', issueDate.toIso8601String()));
+    formData.fields.add(MapEntry('expiryDate', expiryDate.toIso8601String()));
+    formData.fields.add(MapEntry('notifyDays', notifyDays.toString()));
+
+    // Add insurance certificate images
+    formData.files.add(
+      MapEntry(
+        'insuranceImageFront',
+        await MultipartFile.fromFile(
+          insuranceImageFrontPath,
+          filename: 'insurance_front.jpg',
+        ),
+      ),
+    );
+
+    formData.files.add(
+      MapEntry(
+        'insuranceImageBack',
+        await MultipartFile.fromFile(
+          insuranceImageBackPath,
+          filename: 'insurance_back.jpg',
+        ),
+      ),
+    );
+
+    final response = await dioClient.putMultipart(
+      '/vehicles/$vehicleId/insurance/$insuranceId',
+      formData,
+    );
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<Map<String, dynamic>>.fromJson(
+      response.data,
+      (json) => json as Map<String, dynamic>,
+    );
+
+    // Extract the data and convert to VehicleInsuranceDetailResponseDto
+    return VehicleInsuranceDetailResponseDto.fromJson(apiResponse.data ?? {});
+  }
+
+  Future<Map<String, dynamic>> createMaintenanceInfo(
+    int vehicleId, {
+    required DateTime serviceDate,
+    required int odometerKm,
+    required String note,
+    DateTime? nextServiceDate,
+  }) async {
+    final requestData = {
+      'serviceDate': serviceDate.toIso8601String(),
+      'odometerKm': odometerKm,
+      'serviceNotes': note,
+      if (nextServiceDate != null)
+        'nextServiceDate': nextServiceDate.toIso8601String(),
+    };
+
+    final response = await dioClient.dio.post(
+      '/vehicles/$vehicleId/maintenance',
+      data: requestData,
+    );
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<Map<String, dynamic>>.fromJson(
+      response.data,
+      (json) => json as Map<String, dynamic>,
+    );
+
+    return apiResponse.data ?? {};
+  }
+
+  Future<void> updateMaintenanceInfo(
+    int vehicleId,
+    int maintenanceId, {
+    required DateTime serviceDate,
+    required int odometerKm,
+    required String note,
+    DateTime? nextServiceDate,
+  }) async {
+    final requestData = {
+      'serviceDate': serviceDate.toIso8601String(),
+      'odometerKm': odometerKm,
+      'serviceNotes': note,
+      if (nextServiceDate != null)
+        'nextServiceDate': nextServiceDate.toIso8601String(),
+    };
+
+    await dioClient.dio.put(
+      '/vehicles/$vehicleId/maintenance/$maintenanceId',
+      data: requestData,
+    );
+  }
+
+  Future<VehicleMaintenanceDetailDto> getMaintenanceDetail(
+    int vehicleId,
+    int maintenanceId,
+  ) async {
+    final response = await dioClient.dio.get(
+      '/vehicles/$vehicleId/maintenance/$maintenanceId',
+    );
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<Map<String, dynamic>>.fromJson(
+      response.data,
+      (json) => json as Map<String, dynamic>,
+    );
+
+    // Extract the data and convert to VehicleMaintenanceDetailDto
+    return VehicleMaintenanceDetailDto.fromJson(apiResponse.data ?? {});
+  }
+
+  Future<List<VehicleMaintenanceDetailDto>> getMaintenanceStatus(
+    int vehicleId,
+  ) async {
+    final response = await dioClient.dio.get(
+      '/vehicles/$vehicleId/maintenance',
+    );
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<List<dynamic>>.fromJson(
+      response.data,
+      (json) => json as List<dynamic>,
+    );
+
+    // Convert list of maintenance records
+    return (apiResponse.data ?? [])
+        .map(
+          (maintenanceData) => VehicleMaintenanceDetailDto.fromJson(
+            maintenanceData as Map<String, dynamic>,
+          ),
+        )
+        .toList();
+  }
+
+  Future<VehicleResponseDto> addVehicleWithFiles({
+    required String vehicleType,
+    required String plateNumber,
+    required int manufactureYear,
+    required String chassisNumber,
+    required DateTime registrationIssueDate,
+    required DateTime registrationExpiryDate,
+    required int registrationNotifyDays,
+    required String registrationCenter,
+    required DateTime insuranceDate,
+    required DateTime insuranceExpiryDate,
+    required int insuranceNotifyDays,
+    required DateTime lastMaintenanceDate,
+    required int lastKilometerAtMaintenanceDate,
+    required List<String> registrationCertImagePaths,
+    required List<String> insuranceCertImagePaths,
+  }) async {
+    final formData = FormData();
+
+    // Add vehicle data as JSON
+    final vehicleData = {
+      'vehicleType': vehicleType,
+      'plateNumber': plateNumber,
+      'manufactureYear': manufactureYear,
+      'chassisNumber': chassisNumber,
+      'registrationIssueDate': registrationIssueDate.toIso8601String(),
+      'registrationExpiryDate': registrationExpiryDate.toIso8601String(),
+      'registrationNotifyDays': registrationNotifyDays,
+      'registrationCenter': registrationCenter,
+      'insuranceDate': insuranceDate.toIso8601String(),
+      'insuranceExpiryDate': insuranceExpiryDate.toIso8601String(),
+      'insuranceNotifyDays': insuranceNotifyDays,
+      'lastMaintenanceDate': lastMaintenanceDate.toIso8601String(),
+      'lastKilometerAtMaintenanceDate': lastKilometerAtMaintenanceDate,
+    };
+
+    formData.fields.add(MapEntry('vehicleData', jsonEncode(vehicleData)));
+
+    // Add registration certificate images
+    for (int i = 0; i < registrationCertImagePaths.length; i++) {
+      formData.files.add(
+        MapEntry(
+          'registrationImages',
+          await MultipartFile.fromFile(
+            registrationCertImagePaths[i],
+            filename: 'registration_$i.jpg',
+          ),
+        ),
+      );
+    }
+
+    // Add insurance certificate images
+    for (int i = 0; i < insuranceCertImagePaths.length; i++) {
+      formData.files.add(
+        MapEntry(
+          'insuranceImages',
+          await MultipartFile.fromFile(
+            insuranceCertImagePaths[i],
+            filename: 'insurance_$i.jpg',
+          ),
+        ),
+      );
+    }
+
+    final response = await dioClient.postMultipart('/vehicles', formData);
+
+    // Parse the wrapped API response
+    final apiResponse = ApiResponseDto<Map<String, dynamic>>.fromJson(
+      response.data,
+      (json) => json as Map<String, dynamic>,
+    );
+
+    // Extract the data and convert to VehicleResponseDto
+    return VehicleResponseDto.fromJson(apiResponse.data ?? {});
+  }
+
+  Future<Map<String, dynamic>?> getVehicleRegistration(int vehicleId) async {
+    try {
+      final response = await dioClient.dio.get(
+        '/vehicles/$vehicleId/registration',
+      );
+
+      // Parse the wrapped API response - data is a list of registrations
+      final apiResponse = ApiResponseDto<List<dynamic>>.fromJson(
+        response.data,
+        (json) => json as List<dynamic>,
+      );
+
+      final registrationList = apiResponse.data;
+
+      // Return the most recent registration (last in the list) or null if empty
+      if (registrationList != null && registrationList.isNotEmpty) {
+        final lastItem = registrationList.last;
+        if (lastItem is Map<String, dynamic>) {
+          return lastItem;
+        } else {
+          throw Exception(
+            'Expected Map<String, dynamic> but got ${lastItem.runtimeType}',
+          );
+        }
+      }
+
+      return null;
+    } catch (e) {
+      if (e is DioException && e.response?.statusCode == 404) {
+        return null; // No registration data found
+      }
+      rethrow;
+    }
+  }
+
+  Future<Map<String, dynamic>?> getVehicleInsuranceDetail(int vehicleId) async {
+    try {
+      final response = await dioClient.dio.get(
+        '/vehicles/$vehicleId/insurance',
+      );
+
+      // Parse the wrapped API response - data is a list of insurance records
+      final apiResponse = ApiResponseDto<List<dynamic>>.fromJson(
+        response.data,
+        (json) => json as List<dynamic>,
+      );
+
+      final insuranceList = apiResponse.data;
+
+      // Return the most recent insurance (last in the list) or null if empty
+      if (insuranceList != null && insuranceList.isNotEmpty) {
+        final lastItem = insuranceList.last;
+        if (lastItem is Map<String, dynamic>) {
+          return lastItem;
+        } else {
+          throw Exception(
+            'Expected Map<String, dynamic> but got ${lastItem.runtimeType}',
+          );
+        }
+      }
+
+      return null;
+    } catch (e) {
+      if (e is DioException && e.response?.statusCode == 404) {
+        return null; // No insurance data found
+      }
+      rethrow;
+    }
+  }
+}
+
+final vehiclesApiProvider = Provider<VehiclesApi>((ref) {
+  final dioClient = ref.watch(dioClientProvider);
+  return VehiclesApi(dioClient);
+});
